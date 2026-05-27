@@ -1,0 +1,110 @@
+{
+  "app": {
+    "title": "Kashflow",
+    "subtitle": "Your personal financial assistant"
+  },
+
+  "menu": {
+    "home": "Home",
+    "users": "Users",
+    "settings": "Settings",
+    "logout": "Logout",
+    "dashboard": "Dashboard",
+    "monthlysummary": "Monthly Summary",
+    "expenses": "Expenses",
+    "payments": "Payments",
+    "incomes": "Incomes",
+    "expensescategories": "Expenses Categories",
+    "paymentscategories": "Payments Categories",
+    "incomecategories": "Income Categories"
+  },
+
+  "subtitles": {
+    "dashboard": "Overview of your finances",
+    "monthlysummary": "Summary of monthly transactions",
+    "expenses": "Manage your expenses",
+    "payments": "Manage your payments",
+    "incomes": "Manage your incomes",
+    "categories": "Manage your categories"
+  },
+  "buttons": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "add": "Add",
+    "edit": "Edit",
+    "delete": "Delete",
+    "close": "Close",
+    "confirm": "Confirm"
+  },
+
+  "forms": {
+    "name": "Name",
+    "namePlaceholder": "Enter name",
+    "required": "This field is required",
+    "paymentCategory": "Payment category",
+    "expenseCategory": "Expense category",
+    "incomeCategory": "Income category",
+    "registryDate": "Registry date",
+    "startDate": "Start date",
+    "endDate": "End date",
+    "paymentDate": "Payment date",
+    "description": "Description",
+    "descriptionPlaceholder": "Enter description",
+    "total": "Total",
+    "totalPlaceholder": "Enter amount",
+    "msi": "Months without interest",
+    "msiPlaceholder": "Number of months",
+    "paidUp": "Paid",
+    "selectCategory": "Select a category",
+    "search": "Search",
+    "month": "Month",
+    "allCategories": "All categories",
+    "allPaidUp": "All statuses",
+    "incomes": "Incomes",
+    "expenses": "Expenses",
+    "payments": "Payments",
+    "expensesDistribution": "Expenses distribution",
+    "expensesByCategory": "Expenses by category",
+    "paymentsCalendar": "Payment Calendar",
+    "paymentsSchedule": "Scheduled payments for the month",
+    "duePayments": "scheduled payments"
+  },
+
+  "messages": {
+    "loading": "Loading...",
+    "noData": "No data available",
+    "confirmDelete": "Are you sure you want to delete this record?",
+    "successCreate": "Record created successfully",
+    "successUpdate": "Record updated successfully",
+    "successDelete": "Record deleted successfully",
+    "error": "An error occurred",
+    "errorLoad": "Error loading data",
+    "errorCreate": "Error creating record",
+    "errorUpdate": "Error updating record",
+    "errorDelete": "Error deleting record",
+    "actions": "Actions",
+    "selectMonth": "Select a month to view the summary.",
+    "expensesSubtitle": "Manage your expenses, track your spending and stay on top of your finances.",
+    "incomesSubtitle": "Track and manage all your income sources.",
+    "expensescategoriesSubtitle": "Organize and manage expense categories.",
+    "incomecategoriesSubtitle": "Organize and manage income categories.",
+    "paymentscategoriesSubtitle": "Organize and manage payment categories."
+
+  },
+
+  "categories": {
+    "title": "Categories",
+    "addNew": "Add new category",
+    "editCategory": "Edit category",
+    "deleteCategory": "Delete category"
+  },
+
+  "status": {
+    "paid": "Paid",
+    "pending": "Pending"
+  },
+
+  "filters": {
+    "title": "Filters"
+  }
+}

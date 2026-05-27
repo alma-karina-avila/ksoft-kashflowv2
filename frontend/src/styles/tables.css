@@ -1,0 +1,74 @@
+/* ===== TABLE ===== */
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: var(--size-900);
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+table th,
+table td {
+  vertical-align: middle;
+}
+
+table thead th {
+  text-align: left;
+  padding: var(--space-4) var(--space-4);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+table tbody td {
+  padding: var(--space-4) var(--space-4);
+  border-bottom: 1px solid var(--border);
+  color: var(--text-heading);
+  font-size: var(--text-md);
+  font-weight: var(--font-regular);
+}
+
+table tbody tr {
+  transition: background var(--transition-normal);
+}
+
+table tbody tr:hover {
+  background: var(--surface-alt);
+}
+
+table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cell-actions {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-sm);
+}
+
+.table-actions .btn:hover {
+  transform: none;
+  box-shadow: var(--shadow-md);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  table {
+    min-width: var(--size-700);
+  }
+}

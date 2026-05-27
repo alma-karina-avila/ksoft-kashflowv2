@@ -1,0 +1,108 @@
+{
+  "app": {
+    "title": "Kashflow",
+    "subtitle": "Tu asistente financiero personal"
+  },
+
+  "menu": {
+    "home": "Inicio",
+    "users": "Usuarios",
+    "settings": "Configuración",
+    "logout": "Cerrar sesión",
+    "dashboard": "Panel de control",
+    "monthlysummary": "Resumen mensual",
+    "expenses": "Gastos",
+    "payments": "Pagos",
+    "incomes": "Ingresos",
+    "expensescategories": "Categorías gastos",
+    "paymentscategories": "Categorías pagos",
+    "incomecategories": "Categorías ingresos"
+  },
+  "subtitles": {
+    "dashboard": "Visión general de tus finanzas",
+    "monthlysummary": "Resumen de transacciones mensuales",
+    "expenses": "Gestiona tus gastos", 
+    "payments": "Gestiona tus pagos",
+    "incomes": "Gestiona tus ingresos",
+    "categories": "Gestiona tus categorías"
+  },
+  "buttons": {
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "add": "Agregar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "close": "Cerrar",
+    "confirm": "Confirmar"
+  },
+
+  "forms": {
+    "name": "Nombre",
+    "namePlaceholder": "Ingrese el nombre",
+    "required": "Este campo es requerido",
+    "paymentCategory": "Categoría de pago",
+    "expenseCategory": "Categoría de gasto",
+    "incomeCategory": "Categoría de ingreso",
+    "registryDate": "Fecha de registro",
+    "startDate": "Fecha de inicio",
+    "endDate": "Fecha de fin",
+    "paymentDate": "Fecha de pago",
+    "description": "Descripción",
+    "descriptionPlaceholder": "Ingrese la descripción",
+    "total": "Total",
+    "totalPlaceholder": "Ingrese el monto",
+    "msi": "Meses sin intereses",
+    "msiPlaceholder": "Número de meses",
+    "paidUp": "Pagado",
+    "selectCategory": "Seleccione una categoría",
+    "search": "Búsqueda",
+    "month": "Mes",
+    "allCategories": "Todas las categorias",
+    "allPaidUp": "Todos los estados",
+    "incomes": "Ingresos",
+    "expenses": "Gastos",
+    "payments": "Pagos",
+    "expensesByCategory": "Gastos por categoría",
+    "expensesDistribution": "Distribución de gastos",
+    "paymentsCalendar": "Calendario de pagos",
+    "paymentsSchedule": "Pagos programados del mes",
+    "duePayments": "pagos programados"
+  },
+
+  "messages": {
+    "loading": "Cargando...",
+    "noData": "No hay datos disponibles",
+    "confirmDelete": "¿Está seguro de eliminar este registro?",
+    "successCreate": "Registro creado exitosamente",
+    "successUpdate": "Registro actualizado exitosamente",
+    "successDelete": "Registro eliminado exitosamente",
+    "error": "Ocurrió un error",
+    "errorLoad": "Error al cargar los datos",
+    "errorCreate": "Error al crear el registro",
+    "errorUpdate": "Error al actualizar el registro",
+    "errorDelete": "Error al eliminar el registro",
+    "actions": "Acciones",
+    "selectMonth": "Selecciona un mes para visualizar el resumen.",
+    "expensesSubtitle": "Gestiona tus gastos, realiza un seguimiento de tus gastos y mantente al tanto de tus finanzas.",
+    "incomesSubtitle": "Realiza un seguimiento y gestiona todas tus fuentes de ingresos.",
+    "expensescategoriesSubtitle": "Organiza y gestiona las categorías de gastos.",
+    "incomecategoriesSubtitle": "Organiza y gestiona las categorías de ingresos.",
+    "paymentscategoriesSubtitle": "Organiza y gestiona las categorías de pagos."
+  },
+
+  "categories": {
+    "title": "Categorías",
+    "addNew": "Agregar nueva categoría",
+    "editCategory": "Editar categoría",
+    "deleteCategory": "Eliminar categoría"
+  },
+
+  "status": {
+    "paid": "Pagado",
+    "pending": "Pendiente"
+  },
+
+  "filters": {
+    "title": "Filtros"
+  }
+}

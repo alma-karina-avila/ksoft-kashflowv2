@@ -1,0 +1,180 @@
+/* ===== CARD ===== */
+
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition-normal);
+}
+
+.table-card {
+  padding: 0;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+/* ===== ALERTS ===== */
+
+.alert {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  max-width: 400px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  font-size: var(--text-sm);
+  font-weight: var(--font-medium);
+  animation: fadeIn 0.3s ease;
+  box-shadow: var(--shadow-lg);
+}
+
+/* SUCCESS */
+
+.alert-success {
+  background: var(--success-soft);
+  border-color: var(--success-border);
+  color: var(--success);
+}
+
+/* ERROR */
+
+.alert-error {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+}
+
+/* WARNING */
+
+.alert-warning {
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning);
+}
+
+/* INFO */
+
+.alert-info {
+  background: var(--info-soft);
+  border-color: var(--info-border);
+  color: var(--info);
+}
+
+/* CLOSE BUTTON */
+
+.alert-close {
+  margin-left: auto;
+  opacity: 0.6;
+  transition: opacity var(--transition-fast);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: var(--text-lg);
+  padding: 0;
+  color: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.alert-close:hover {
+  opacity: 1;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== STATUS BADGES ===== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-34);
+  height: var(--size-34);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+}
+
+.badge-success {
+  background: var(--badge-success-bg);
+  color: var(--success);
+}
+
+.badge-danger {
+  background: var(--badge-danger-bg);
+  color: var(--danger);
+}
+
+.badge-info {
+  background: var(--badge-info-bg);
+  color: var(--success);
+}
+
+/* ===== EMPTY STATE ===== */
+
+.empty-state {
+  padding: var(--space-2xl) var(--space-lg);
+  text-align: center;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+}
+
+.empty-state-icon {
+  width: var(--space-12);
+  height: var(--space-12);
+  opacity: var(--opacity-40);
+}
+
+.empty-state-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-heading);
+}
+
+.empty-state-description {
+  font-size: var(--text-md);
+  font-weight: var(--font-regular);
+  color: var(--text);
+  max-width: 300px;
+}
+
+.empty-state-cta {
+  margin-top: var(--space-sm);
+}
+
+/* ===== ACTIONS ===== */
+
+.edit-btn {
+  color: var(--primary);
+  font-weight: var(--font-semibold);
+}
+
+.delete-btn {
+  color: var(--danger);
+  font-weight: var(--font-semibold);
+}

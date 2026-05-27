@@ -1,0 +1,41 @@
+/* ===== KASHFLOW DESIGN SYSTEM ===== 
+ * 
+ * Este archivo es LEGACY. Los estilos han sido reorganizados en modular structure.
+ * 
+ * Estructura actual:
+ * 
+ * ├── src/styles/
+ * │   ├── index.css              (Punto de entrada - importa todos los módulos)
+ * │   ├── tokens.css             (Variables CSS: spacing, colors, transitions, shadows)
+ * │   ├── layout.css             (Layout general, main-content, page-shell, headers)
+ * │   ├── sidebar.css            (Sidebar y navegación)
+ * │   ├── buttons.css            (Botones y sus variantes: primary, ghost, sm, etc)
+ * │   ├── forms.css              (Formularios, inputs, labels, checkboxes)
+ * │   ├── tables.css             (Tablas, table-container, cell-actions)
+ * │   ├── modals.css             (Modales, backdrops, modal-actions)
+ * │   └── cards-alerts.css       (Cards, alerts, badges, empty-states)
+ * 
+ * └── src/index.css              (Main stylesheet - importa @import "styles/index.css")
+ * 
+ * IMPORTACIÓN EN LA APP:
+ * 
+ * main.tsx/App.tsx:
+ *   import './index.css'
+ * 
+ * ===== 
+ * 
+ * Para agregar nuevos estilos:
+ * 1. Identificar la categoría (layout, buttons, forms, etc)
+ * 2. Agregar a styles/{categoria}.css
+ * 3. Si es una categoría nueva, crear archivo y agregar import en styles/index.css
+ * 
+ * ===== DESIGN TOKENS =====
+ * 
+ * Spacing:        --space-xs, --space-sm, --space-md, --space-lg, --space-xl, --space-2xl, --space-3xl
+ * Border Radius:  --radius-sm, --radius-md, --radius-lg, --radius-xl
+ * Colors:         --primary, --success, --danger, --warning, --info, --bg, --surface, --text, etc
+ * Shadows:        --shadow-sm, --shadow-md, --shadow-lg
+ * Transitions:    --transition-fast, --transition-normal, --transition-slow
+ * 
+ * =====
+ */
