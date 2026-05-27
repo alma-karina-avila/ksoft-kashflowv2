@@ -1,0 +1,300 @@
+/* ===== DESIGN TOKENS - MODERN SAAS SYSTEM ===== */
+
+:root {
+  /* ===== SPACING & SIZING (4pt/8pt Scale) ===== */
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+
+  /* ===== SPACING ALIASES (Semantic) ===== */
+
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 20px;
+  --space-2xl: 24px;
+  --space-3xl: 32px;
+
+  /* ===== SPECIFIC SIZES (Non-standard values) ===== */
+
+  --size-10: 10px;
+  --size-14: 14px;
+  --size-16: 16px;
+  --size-24: 24px;
+  --size-32: 32px;
+  --size-34: 34px;
+  --size-40: 40px;
+  --size-46: 46px;
+  --size-96: 96px;
+  --size-220: 220px;
+  --size-260: 260px;
+  --size-320: 320px;
+  --size-480: 480px;
+  --size-700: 700px;
+  --size-760: 760px;
+  --size-900: 900px;
+
+  /* ===== BORDER RADIUS PERFECT CIRCLE ===== */
+
+  --radius-full: 999px;
+
+  /* ===== RESPONSIVE BREAKPOINTS ===== */
+
+  --breakpoint-mobile: 640px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-lg: 900px;
+  --breakpoint-desktop: 1024px;
+  --breakpoint-wide: 1280px;
+
+  /* ===== CONTAINER WIDTHS ===== */
+
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+
+  /* ===== BORDER RADIUS ===== */
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+
+  /* ===== TYPOGRAPHY ===== */
+
+  --text-xs: 12px;
+  --text-sm: 13px;
+  --text-md: 14px;
+  --text-lg: 16px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: 32px;
+
+  --font-regular: 400;
+  --font-medium: 500;
+  --font-semibold: 600;
+  --font-bold: 700;
+  --font-extrabold: 800;
+
+  --leading-tight: 1.1;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.7;
+
+  /* ===== COLORS - NEUTRAL PALETTE ===== */
+
+  --bg: #f6f8f7;
+  --surface: #ffffff;
+  --surface-alt: #f8fafc;
+  --surface-elevated: #ffffff;
+  --surface-hover: #f1f5f9;
+  --surface-active: #e2e8f0;
+
+  --border: #e2e8f0;
+  --muted: #94a3b8;
+
+  --text: #64748b;
+  --text-heading: #0f172a;
+
+  /* ===== COLORS - SEMANTIC (PRIMARY) ===== */
+
+  --primary: #2f855a;
+  --primary-hover: #276749;
+  --primary-soft: #dcfce7;
+  --primary-light-10: #2f855a1a;
+  --primary-light-12: #2f855a1f;
+  --primary-light-18: #2f855a2e;
+  --primary-light-40: #2f855a66;
+  --primary-shadow: #2f855a26;
+  --primary-shadow-hover: #2f855a33;
+
+  --accent: #10b981;
+
+  /* ===== COLORS - STATE VARIANTS ===== */
+
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+  --info: #2563eb;
+
+  /* ===== COLORS - ACTION BUTTONS ===== */
+
+  --add: var(--primary);
+  --delete: var(--danger);
+  --edit: var(--warning);
+  --cancel: var(--muted);
+  --save: var(--info);
+
+  /* ===== COLORS - SIDEBAR ===== */
+
+  --sidebar: #0f172a;
+  --sidebar-hover: #ffffff0f;
+  --sidebar-secondary: #0f172a;
+  --sidebar-active: #2f855a;
+  --sidebar-text-muted: #ffffffc7;
+  --sidebar-border: #ffffff0a;
+  --sidebar-shadow:  #00000014;
+
+  /* ===== COLORS - BADGE & ALERTS ===== */
+
+  --badge-success-bg: #16a34a1f;
+  --badge-danger-bg: #dc262619;
+  --badge-info-bg: #16a34a1a;
+  --alert-error-bg: #dc262614;
+  --alert-error-border: #dc262659;
+
+  /* ===== COLORS - OVERLAYS ===== */
+
+  --overlay-dark: #0f172a8c;
+  --overlay-light: #ffffff99;
+
+  /* ===== ICON COLORS ===== */
+
+  --icon-muted: var(--muted);
+  --icon-accent: var(--primary);
+
+  /* ===== SHADOWS (Premium SaaS Style) ===== */
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+  --shadow-xl: 0 20px 48px rgba(15, 23, 42, 0.16);
+
+  /* ===== ELEVATION SYSTEM ===== */
+
+  --elevation-1: var(--shadow-sm);
+  --elevation-2: var(--shadow-md);
+  --elevation-3: var(--shadow-lg);
+
+  /* ===== BLUR EFFECTS ===== */
+
+  --blur-sm: 4px;
+  --blur-md: 8px;
+  --blur-lg: 12px;
+  --blur-xl: 16px;
+
+  /* ===== Z-INDEX SYSTEM ===== */
+
+  --z-base: 1;
+  --z-dropdown: 10;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+
+  /* ===== OPACITY STATES ===== */
+
+  --opacity-06: 0.06;
+  --opacity-08: 0.08;
+  --opacity-14: 0.14;
+  --opacity-40: 0.4;
+  --opacity-60: 0.6;
+  --opacity-75: 0.75;
+  --opacity-80: 0.8;
+
+  /* ===== ALERT SURFACES ===== */
+
+  --success-soft: #16a34a14;
+  --success-border: #16a34a33;
+
+  --danger-soft: #dc262614;
+  --danger-border: #dc262633;
+
+  --warning-soft: #d9770614;
+  --warning-border: #d9770633;
+
+  --info-soft: #2563eb14;
+  --info-border: #2563eb33;
+
+  --hover-opacity: 0.96;
+  --active-scale: 0.98;
+
+  /* ===== TRANSITIONS ===== */
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
+  --transition-slow: 0.3s ease;
+
+  /* ===== TYPOGRAPHY STACK ===== */
+
+  --sans: Inter, system-ui, sans-serif;
+  --mono: ui-monospace, monospace;
+
+  font-family: var(--sans);
+  line-height: var(--leading-normal);
+  font-weight: var(--font-regular);
+
+  color: var(--text);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* DARK MODE */
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+
+    --surface: #111827;
+    --surface-alt: #1e293b;
+    --surface-elevated: #1e293b;
+    --surface-hover: #0f172a;
+    --surface-active: #1a202c;
+
+    --border: #1e293b;
+    --muted: #64748b;
+
+    --text: #94a3b8;
+    --text-heading: #f8fafc;
+
+    /* ===== SIDEBAR DARK ===== */
+
+    --sidebar: #020617;
+    --sidebar-hover: #0f172a;
+    --sidebar-active: #2f855a;
+    --sidebar-text-muted: var(--muted);
+    --sidebar-border: #ffffff0a;
+
+    /* ===== ALERT & BADGES DARK ===== */
+
+    --alert-error-bg: #dc262614;
+    --alert-error-border: #dc262659;
+    --badge-success-bg: #16a34a1a;
+    --badge-danger-bg: #dc26261a;
+    --badge-info-bg: #16a34a14;
+
+    /* ===== ICONS DARK ===== */
+
+    --icon-muted: var(--muted);
+    --icon-accent: var(--primary);
+
+    /* ===== OVERLAYS DARK ===== */
+
+    --overlay-dark: #0f172ac7;
+    --overlay-light: #1a202c66;
+
+    /* ===== SHADOWS DARK (Adjusted for dark theme) ===== */
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+    --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.5);
+
+    --primary-shadow: #2f855a1a;
+    --primary-shadow-hover: #2f855a26;
+  }
+}

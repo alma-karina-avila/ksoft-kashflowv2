@@ -1,0 +1,165 @@
+/* ===== BUTTON ===== */
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  font-weight: var(--font-semibold);
+  transition: background var(--transition-normal), box-shadow var(--transition-normal);
+  box-shadow: 0 4px 12px var(--primary-shadow);
+}
+
+.primary-button:hover {
+  background: var(--primary-hover);
+  box-shadow: 0 6px 16px var(--primary-shadow-hover);
+}
+
+/* MODERN BUTTONS */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: var(--space-2);
+
+  padding: var(--space-3) var(--space-5);
+
+  min-height: var(--space-10);
+
+  border-radius: var(--radius-lg);
+
+  font-size: var(--text-md);
+  font-weight: var(--font-semibold);
+}
+.btn:hover {
+  background: var(--surface-alt);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary {
+ background: var(--primary);
+
+  color: white;
+
+  border: 1px solid transparent;
+
+  box-shadow:
+    0 1px 2px rgba(0,0,0,0.06),
+    0 8px 20px var(--primary-shadow);
+}
+
+.btn-primary:hover {
+   background: var(--primary-hover);
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 4px 10px rgba(0,0,0,0.08),
+    0 12px 24px var(--primary-shadow);
+}
+
+.btn-ghost {
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-ghost:hover {
+  background: var(--surface-alt);
+  color: var(--text-heading);
+  border-color: var(--text);
+}
+
+.btn-sm {
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  min-height: var(--size-28);
+}
+
+.btn-add {
+  min-width: 160px;
+  justify-content: center;
+}
+
+.btn-edit {
+  color: var(--edit);
+  font-weight: 500;
+  border-color: var(--edit);
+}
+
+.btn-delete {
+  color: var(--delete);
+  font-weight: 500;
+  border-color: var(--delete);
+}
+
+.btn-save {
+  color: var(--save);
+  font-weight: 500;
+  border-color: var(--save);
+}
+
+.btn-cancel {
+  color: var(--cancel);
+  font-weight: 500;
+  border-color: var(--cancel);
+}
+
+/* BUTTON ICONS */
+
+.button-icon {
+  width: var(--space-4);
+  height: var(--space-4);
+  display: inline-block;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) no-repeat center / contain;
+  mask: var(--icon) no-repeat center / contain;
+  opacity: 0.8;
+  transition: opacity var(--transition-fast);
+}
+
+.btn:hover .button-icon,
+.btn-primary:hover .button-icon,
+.btn-edit:hover,
+.btn-delete:hover,
+.btn-save:hover {
+  opacity: 1;
+}
+
+.icon-add {
+  --icon: url('/src/assets/add.svg');
+  background-color: var(--add);
+}
+
+.icon-cancel {
+  --icon: url('/src/assets/cancel.svg');
+  background-color: var(--cancel);
+}
+
+.icon-delete {
+  --icon: url('/src/assets/delete.svg');
+  background-color: var(--delete);
+}
+
+.icon-edit {
+  --icon: url('/src/assets/edit.svg');
+  background-color: var(--edit);
+}
+
+.icon-save {
+  --icon: url('/src/assets/save.svg');
+  background-color: var(--save);
+}
+
+.icon-text {
+  color: var(--text);
+  font-size: var(--space-sm);
+}
+
+.btn-primary .button-icon {
+  background-color: #ffffff;
+}

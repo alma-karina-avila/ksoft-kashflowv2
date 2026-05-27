@@ -1,0 +1,142 @@
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import type { TFunction } from 'i18next';
+import { incomeCategoryService } from '../../services/categoryService';
+import type { IncomeCategory } from '../../types/categories';
+
+type StatusMessage = {
+  type: 'success' | 'error' | 'warning' | 'info';
+  text: string;
+} | null;
+
+export const useIncomeCategories = (t: TFunction) => {
+  const [categories, setCategories] = useState<IncomeCategory[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [showModal, setShowModal] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<IncomeCategory | null>(null);
+  const [formData, setFormData] = useState<IncomeCategory>({ name: '' });
+  const [status, setStatus] = useState<StatusMessage>(null);
+
+  const loadCategories = useCallback(async () => {
+    try {
+      setLoading(true);
+      const data = await incomeCategoryService.getAll();
+      setCategories(data);
+      setStatus(null);
+    } catch (err) {
+      setStatus({
+        type: 'error',
+        text: t('messages.errorLoad'),
+      });
+      console.error('Error loading categories:', err);
+    } finally {
+      setLoading(false);
+    }
+  }, [t]);
+
+  useEffect(() => {
+    loadCategories();
+  }, [loadCategories]);
+
+  const handleOpenModal = useCallback((category?: IncomeCategory) => {    setStatus(null);    if (category) {
+      setEditingCategory(category);
+      setFormData(category);
+    } else {
+      setEditingCategory(null);
+      setFormData({ name: '' });
+    }
+    setShowModal(true);
+  }, []);
+
+  const handleCloseModal = useCallback(() => {
+    setShowModal(false);
+    setEditingCategory(null);
+    setFormData({ name: '' });
+  }, []);
+
+  const handleNameChange = useCallback((name: string) => {
+    setFormData((prev) => ({ ...prev, name }));
+  }, []);
+
+  const handleSubmit = useCallback(
+    async (e: FormEvent) => {
+      e.preventDefault();
+
+      if (!formData.name.trim()) {
+        setStatus({
+          type: 'error',
+          text: t('forms.required'),
+        });
+        return;
+      }
+
+      try {
+        if (editingCategory && editingCategory.idIncomeCategory) {
+          await incomeCategoryService.update(
+            editingCategory.idIncomeCategory,
+            formData
+          );
+          setStatus({
+            type: 'success',
+            text: t('messages.successUpdate'),
+          });
+        } else {
+          await incomeCategoryService.create(formData);
+          setStatus({
+            type: 'success',
+            text: t('messages.successCreate'),
+          });
+        }
+        handleCloseModal();
+        loadCategories();
+      } catch (err) {
+        setStatus({
+          type: 'error',
+          text: editingCategory
+            ? t('messages.errorUpdate')
+            : t('messages.errorCreate'),
+        });
+        console.error('Error saving category:', err);
+      }
+    },
+    [editingCategory, formData, handleCloseModal, loadCategories, t]
+  );
+
+  const handleDelete = useCallback(
+    async (id: number) => {
+      if (!window.confirm(t('messages.confirmDelete'))) {
+        return;
+      }
+
+      try {
+        await incomeCategoryService.delete(id);
+        setStatus({
+          type: 'success',
+          text: t('messages.successDelete'),
+        });
+        loadCategories();
+      } catch (err) {
+        setStatus({
+          type: 'error',
+          text: t('messages.errorDelete'),
+        });
+        console.error('Error deleting category:', err);
+      }
+    },
+    [loadCategories, t]
+  );
+
+  return {
+    categories,
+    loading,
+    showModal,
+    editingCategory,
+    formData,
+    status,
+    onOpenModal: handleOpenModal,
+    onCloseModal: handleCloseModal,
+    onNameChange: handleNameChange,
+    onSubmit: handleSubmit,
+    onDelete: handleDelete,
+    onCloseStatus: () => setStatus(null),
+  };
+};

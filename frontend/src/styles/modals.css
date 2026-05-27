@@ -1,0 +1,47 @@
+/* ===== MODAL ===== */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--overlay-dark);
+  backdrop-filter: blur(var(--blur-sm));
+  z-index: var(--z-modal);
+  padding: var(--space-xl);
+}
+
+.modal-card {
+  width: 100%;
+  max-width: var(--size-480);
+  background: var(--surface);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal-card-lg {
+  max-width: var(--size-760);
+}
+
+.modal-title {
+  font-size: var(--text-2xl);
+  font-weight: var(--font-bold);
+  margin-bottom: var(--space-4);
+  color: var(--text-heading);
+}
+
+.modal-alert {
+  margin-bottom: var(--space-4);
+}
+
+.modal-actions {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
