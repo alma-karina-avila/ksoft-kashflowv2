@@ -93,7 +93,7 @@ const ExpensesView = ({
               {t('messages.expensesSubtitle')}
             </p>
           </div>
-          <button onClick={() => onOpenModal()} className="btn btn-primary btn-add">
+          <button onClick={() => onOpenModal()} className="btn  btn-add">
             <span className="button-icon icon-add" aria-hidden="true" />
             <span>{t('buttons.add')}</span>
           </button>
@@ -178,7 +178,7 @@ const ExpensesView = ({
                     </div>
                   </div>
 
-                  <div className="modernlist-details">
+                  <div className="modernlist-details expense-details">
                     <div className="modernlist-total">
                       ${expense.total.toFixed(2)}
                     </div>

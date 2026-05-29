@@ -41,6 +41,15 @@ const PaymentsView = ({
   onDelete,
   onCloseStatus,
 }: PaymentsViewProps) => {
+  const parseLocalDate = (value: string) => {
+    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (match) {
+      const [, year, monthValue, day] = match;
+      return new Date(Number(year), Number(monthValue) - 1, Number(day));
+    }
+    return new Date(value);
+  };
+
   const [filterMonth, setFilterMonth] = useState(
     new Date().toISOString().slice(0, 7)
   );
@@ -49,7 +58,7 @@ const PaymentsView = ({
 
   const filteredPayments = useMemo(() => {
     return payments.filter((payment) => {
-      const paymentDate = new Date(payment.paymentDate);
+      const paymentDate = parseLocalDate(payment.paymentDate);
       const monthKey = `${paymentDate.getFullYear()}-${String(
         paymentDate.getMonth() + 1
       ).padStart(2, '0')}`;
@@ -87,7 +96,7 @@ const PaymentsView = ({
               {t('subtitles.payments')}
             </p>
           </div>
-          <button onClick={() => onOpenModal()} className="btn btn-primary btn-add">
+          <button onClick={() => onOpenModal()} className="btn  btn-add">
             <span className="button-icon icon-add" aria-hidden="true" />
             <span>{t('buttons.add')}</span>
           </button>
@@ -153,10 +162,10 @@ const PaymentsView = ({
                 <div className="modernlist-row" key={payment.idPayment}>
                   <div className="modernlist-date">
                     <span className="modernlist-day">
-                      {new Date(payment.paymentDate).getDate()}
+                      {parseLocalDate(payment.paymentDate).getDate()}
                     </span>
                     <span className="modernlist-month">
-                      {new Date(payment.paymentDate)
+                      {parseLocalDate(payment.paymentDate)
                         .toLocaleString('en', { month: 'short' })}
                     </span>
                   </div>

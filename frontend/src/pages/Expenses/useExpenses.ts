@@ -28,7 +28,7 @@ export const useExpenses = (t: TFunction) => {
   });
   const [status, setStatus] = useState<StatusMessage>(null);
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (clearStatus = true) => {
     try {
       setLoading(true);
       const [expensesData, paymentCatsData, expenseCatsData] = await Promise.all([
@@ -39,7 +39,9 @@ export const useExpenses = (t: TFunction) => {
       setExpenses(expensesData);
       setPaymentCategories(paymentCatsData);
       setExpenseCategories(expenseCatsData);
-      setStatus(null);
+      if (clearStatus) {
+        setStatus(null);
+      }
     } catch (err) {
       setStatus({
         type: 'error',
@@ -149,7 +151,7 @@ export const useExpenses = (t: TFunction) => {
           });
         }
         handleCloseModal();
-        loadData();
+        await loadData(false);
       } catch (err) {
         setStatus({
           type: 'error',
@@ -175,7 +177,7 @@ export const useExpenses = (t: TFunction) => {
           type: 'success',
           text: t('messages.successDelete'),
         });
-        loadData();
+        await loadData(false);
       } catch (err) {
         setStatus({
           type: 'error',

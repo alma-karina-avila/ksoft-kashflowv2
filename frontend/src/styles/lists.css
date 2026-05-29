@@ -136,8 +136,20 @@
   flex-shrink: 0;
 }
 
+.expense-details {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  column-gap: var(--space-lg);
+  row-gap: var(--space-sm);
+  align-items: center;
+}
+
 .modernlist-details > *:not(:last-child) {
   position: relative;
+}
+
+.expense-details > *:not(:last-child) {
+  position: static;
 }
 
 .modernlist-details > *:not(:last-child)::after {
@@ -149,6 +161,28 @@
   width: 1px;
   height: var(--space-xl);
   background: var(--border);
+}
+
+.expense-details > *:not(:last-child)::after {
+  display: none;
+}
+
+.expense-details .modernlist-total {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+}
+
+.expense-details .status-pill {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+}
+
+.expense-details .table-actions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
 }
 
 /* ===== TOTAL ===== */
@@ -220,5 +254,21 @@
 
   .modernlist-total {
     text-align: left;
+  }
+
+  .expense-details {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .expense-details .modernlist-total,
+  .expense-details .status-pill,
+  .expense-details .table-actions {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .expense-details .table-actions {
+    grid-row: auto;
   }
 }

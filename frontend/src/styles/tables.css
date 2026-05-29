@@ -56,6 +56,8 @@ table tbody tr:last-child td {
 
 .table-actions {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
   justify-content: flex-end;
   gap: var(--space-sm);
 }

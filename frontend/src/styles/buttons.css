@@ -29,7 +29,7 @@
   min-height: var(--space-10);
 
   border-radius: var(--radius-lg);
-
+  border: .5px solid var(--border);
   font-size: var(--text-md);
   font-weight: var(--font-semibold);
 }

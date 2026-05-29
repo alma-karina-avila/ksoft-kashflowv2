@@ -3,6 +3,7 @@ package ksoft.kashflow.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Data
@@ -13,7 +14,7 @@ public class IncomeDTO {
     private Integer idIncomeCategory;
     private LocalDate registryDate;
     private String description;
-    private Float total;
+    private BigDecimal total;
     private Boolean paidUp;
 }
 

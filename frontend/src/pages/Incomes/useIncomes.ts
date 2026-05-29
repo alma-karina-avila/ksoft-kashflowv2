@@ -25,10 +25,14 @@ export const useIncomes = (t: TFunction) => {
   });
   const [status, setStatus] = useState<StatusMessage>(null);
 
-  const loadIncomes = useCallback(async () => {
+  const loadIncomes = useCallback(async (clearStatus = true) => {
     try {
+      setLoading(true);
       const data = await incomeService.getAll();
       setIncomes(data);
+      if (clearStatus) {
+        setStatus(null);
+      }
     } catch (error) {
       setStatus({
         type: 'error',
@@ -119,8 +123,8 @@ export const useIncomes = (t: TFunction) => {
             text: t('messages.successCreate'),
           });
         }
-        loadIncomes();
         handleCloseModal();
+        await loadIncomes(false);
       } catch (error) {
         setStatus({
           type: 'error',
@@ -141,7 +145,7 @@ export const useIncomes = (t: TFunction) => {
             type: 'success',
             text: t('messages.successDelete'),
           });
-          loadIncomes();
+          await loadIncomes(false);
         } catch (error) {
           setStatus({
             type: 'error',

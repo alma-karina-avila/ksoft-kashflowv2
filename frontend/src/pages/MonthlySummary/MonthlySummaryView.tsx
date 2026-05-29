@@ -26,6 +26,15 @@ const MonthlySummaryView = ({
   error,
   onMonthChange,
 }: MonthlySummaryViewProps) => {
+  const parseLocalDate = (value: string) => {
+    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (match) {
+      const [, year, monthValue, day] = match;
+      return new Date(Number(year), Number(monthValue) - 1, Number(day));
+    }
+    return new Date(value);
+  };
+
   const formatCurrency = (value: number) =>
     new Intl.NumberFormat('es-MX', {
       style: 'currency',
@@ -34,7 +43,7 @@ const MonthlySummaryView = ({
     }).format(value || 0);
 
   const formatDate = (value: string) => {
-    const parsed = new Date(value);
+    const parsed = parseLocalDate(value);
     if (Number.isNaN(parsed.getTime())) {
       return value;
     }
@@ -46,7 +55,7 @@ const MonthlySummaryView = ({
   };
 
   const getDayName = (value: string) => {
-    const parsed = new Date(value);
+    const parsed = parseLocalDate(value);
     if (Number.isNaN(parsed.getTime())) {
       return '';
     }
@@ -56,7 +65,7 @@ const MonthlySummaryView = ({
   };
 
   const getDayNumber = (value: string) => {
-    const parsed = new Date(value);
+    const parsed = parseLocalDate(value);
     if (Number.isNaN(parsed.getTime())) {
       return '';
     }
@@ -80,10 +89,19 @@ const MonthlySummaryView = ({
     (sum, item) => sum + (item.paymentTotal || 0),
     0
   );
+  const pendingPaymentsTotal = payments.reduce(
+    (sum, item) => sum + (item.paymentPaidUp === true ? 0 : (item.paymentTotal || 0)),
+    0
+  );
+  const paidPaymentsTotal = payments.reduce(
+    (sum, item) => sum + (item.paymentPaidUp === true ? (item.paymentTotal || 0) : 0),
+    0
+  );
   const expensesTotal = expensesByCategory.reduce(
     (sum, item) => sum + (item.expenseTotal || 0),
     0
   );
+  const freeTotal = incomesTotal - pendingPaymentsTotal;
 
   const donutPalette = [
     '#2f855a',
@@ -94,8 +112,12 @@ const MonthlySummaryView = ({
     '#14b8a6',
   ];
 
+  const sortedPayments = [...payments].sort((a, b) =>
+    a.paymentDate.localeCompare(b.paymentDate)
+  );
+
   // Agrupar pagos por fecha para el calendario
-  const paymentsByDate = payments.reduce((acc, payment) => {
+  const paymentsByDate = sortedPayments.reduce((acc, payment) => {
     const date = payment.paymentDate;
     if (!acc[date]) {
       acc[date] = [];
@@ -111,7 +133,7 @@ const MonthlySummaryView = ({
       payments: dayPayments,
       total: dayPayments.reduce((sum, p) => sum + (p.paymentTotal || 0), 0),
     }))
-    .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+    .sort((a, b) => a.date.localeCompare(b.date));
 
   const topExpenses = expensesByCategory.slice(0, 6);
   const donutGradient = topExpenses.length
@@ -181,6 +203,18 @@ const MonthlySummaryView = ({
         <div className="card kpi-card">
           <div className="kpi-label">{t('forms.expensesByCategory')}</div>
           <div className="kpi-value">{formatCurrency(expensesTotal)}</div>
+        </div>
+        <div className="card kpi-card">
+          <div className="kpi-label">{t('forms.pendingPayments')}</div>
+          <div className="kpi-value">{formatCurrency(pendingPaymentsTotal)}</div>
+        </div>
+        <div className="card kpi-card">
+          <div className="kpi-label">{t('forms.paidPayments')}</div>
+          <div className="kpi-value">{formatCurrency(paidPaymentsTotal)}</div>
+        </div>
+        <div className="card kpi-card">
+          <div className="kpi-label">{t('forms.freeAmount')}</div>
+          <div className="kpi-value">{formatCurrency(freeTotal)}</div>
         </div>
       </div>
 

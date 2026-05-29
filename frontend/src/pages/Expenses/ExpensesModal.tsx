@@ -182,7 +182,7 @@ const ExpensesModal = ({
             </button>
             <button
               type="submit"
-              className="btn btn-primary btn-save"
+              className="btn  btn-save"
             >
               <span className="button-icon icon-save" aria-hidden="true" />
               {t('buttons.save')}
