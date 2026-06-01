@@ -6,6 +6,7 @@ import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.NoArgsConstructor;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
@@ -36,8 +37,8 @@ public class Expense {
     @Column(name = "description", nullable = false, length = 50)
     private String description;
     
-    @Column(name = "total", nullable = false)
-    private Float total;
+    @Column(name = "total", nullable = false, precision = 10, scale = 2)
+    private BigDecimal total;
     
     @Column(name = "msi", nullable = false)
     private Integer msi = 1;

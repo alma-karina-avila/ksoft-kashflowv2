@@ -68,7 +68,7 @@ const IncomeCategoriesView = ({
               {t('messages.incomecategoriesSubtitle')}
             </p>
           </div>
-          <button onClick={() => onOpenModal()} className="btn btn-primary btn-add">
+          <button onClick={() => onOpenModal()} className="btn  btn-add">
             <span className="button-icon icon-add" aria-hidden="true" />
             <span>{t('buttons.add')}</span>
           </button>

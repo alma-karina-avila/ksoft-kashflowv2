@@ -8,7 +8,7 @@ import ksoft.kashflow.repository.IncomeCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.data.domain.Sort;
 import java.util.List;
 import java.util.Optional;
 
@@ -21,7 +21,7 @@ public class IncomeService {
     private final IncomeCategoryRepository incomeCategoryRepository;
 
     public List<Income> findAll() {
-        return repository.findAll();
+        return repository.findAll(Sort.by(Sort.Direction.ASC, "registryDate"));
     }
 
     public Optional<Income> findById(Integer id) {
@@ -35,12 +35,10 @@ public class IncomeService {
     public Income saveFromDTO(IncomeDTO dto) {
         Income income = new Income();
         
-        // Buscar y asignar IncomeCategory
         IncomeCategory incomeCategory = incomeCategoryRepository.findById(dto.getIdIncomeCategory())
                 .orElseThrow(() -> new RuntimeException("IncomeCategory not found with id: " + dto.getIdIncomeCategory()));
         income.setIncomeCategory(incomeCategory);
         
-        // Asignar otros campos
         income.setRegistryDate(dto.getRegistryDate());
         income.setDescription(dto.getDescription());
         income.setTotal(dto.getTotal());
@@ -61,12 +59,10 @@ public class IncomeService {
         Income income = repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Income not found with id: " + id));
         
-        // Buscar y asignar IncomeCategory
         IncomeCategory incomeCategory = incomeCategoryRepository.findById(dto.getIdIncomeCategory())
                 .orElseThrow(() -> new RuntimeException("IncomeCategory not found with id: " + dto.getIdIncomeCategory()));
         income.setIncomeCategory(incomeCategory);
         
-        // Actualizar otros campos
         income.setRegistryDate(dto.getRegistryDate());
         income.setDescription(dto.getDescription());
         income.setTotal(dto.getTotal());

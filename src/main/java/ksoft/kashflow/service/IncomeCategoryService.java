@@ -5,6 +5,7 @@ import ksoft.kashflow.repository.IncomeCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Sort;
 
 import java.util.List;
 import java.util.Optional;
@@ -17,7 +18,7 @@ public class IncomeCategoryService {
     private final IncomeCategoryRepository repository;
 
     public List<IncomeCategory> findAll() {
-        return repository.findAll();
+        return repository.findAll(Sort.by(Sort.Direction.ASC, "name"));
     }
 
     public Optional<IncomeCategory> findById(Integer id) {

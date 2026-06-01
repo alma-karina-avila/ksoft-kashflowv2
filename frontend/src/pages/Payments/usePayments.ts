@@ -25,10 +25,14 @@ export const usePayments = (t: TFunction) => {
   });
   const [status, setStatus] = useState<StatusMessage>(null);
 
-  const loadPayments = useCallback(async () => {
+  const loadPayments = useCallback(async (clearStatus = true) => {
     try {
+      setLoading(true);
       const data = await paymentService.getAll();
       setPayments(data);
+      if (clearStatus) {
+        setStatus(null);
+      }
     } catch (error) {
       setStatus({
         type: 'error',
@@ -119,8 +123,8 @@ export const usePayments = (t: TFunction) => {
             text: t('messages.successCreate'),
           });
         }
-        loadPayments();
         handleCloseModal();
+        await loadPayments(false);
       } catch (error) {
         setStatus({
           type: 'error',
@@ -143,7 +147,7 @@ export const usePayments = (t: TFunction) => {
             type: 'success',
             text: t('messages.successDelete'),
           });
-          loadPayments();
+          await loadPayments(false);
         } catch (error) {
           setStatus({
             type: 'error',

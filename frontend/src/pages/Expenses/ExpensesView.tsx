@@ -49,6 +49,14 @@ const ExpensesView = ({
   onDelete,
   onCloseStatus,
 }: ExpensesViewProps) => {
+    const parseLocalDate = (value: string) => {
+    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (match) {
+      const [, year, monthValue, day] = match;
+      return new Date(Number(year), Number(monthValue) - 1, Number(day));
+    }
+    return new Date(value);
+  };
   const [filterMonth, setFilterMonth] = useState(
     new Date().toISOString().slice(0, 7)
   );
@@ -57,7 +65,7 @@ const ExpensesView = ({
 
   const filteredExpenses = useMemo(() => {
     return expenses.filter((expense) => {
-      const registryDate = new Date(expense.registryDate);
+      const registryDate = parseLocalDate(expense.registryDate);
       const monthKey = `${registryDate.getFullYear()}-${String(
         registryDate.getMonth() + 1
       ).padStart(2, '0')}`;
@@ -93,7 +101,7 @@ const ExpensesView = ({
               {t('messages.expensesSubtitle')}
             </p>
           </div>
-          <button onClick={() => onOpenModal()} className="btn btn-primary btn-add">
+          <button onClick={() => onOpenModal()} className="btn  btn-add">
             <span className="button-icon icon-add" aria-hidden="true" />
             <span>{t('buttons.add')}</span>
           </button>
@@ -159,10 +167,10 @@ const ExpensesView = ({
                 <div className="modernlist-row" key={expense.idExpense}>
                   <div className="modernlist-date">
                     <span className="modernlist-day">
-                      {new Date(expense.registryDate).getDate()}
+                      {parseLocalDate(expense.registryDate).getDate()}
                     </span>
                     <span className="modernlist-month">
-                      {new Date(expense.registryDate)
+                      {parseLocalDate(expense.registryDate)
                         .toLocaleString('en', { month: 'short' })}
                     </span>
                   </div>
@@ -178,7 +186,7 @@ const ExpensesView = ({
                     </div>
                   </div>
 
-                  <div className="modernlist-details">
+                  <div className="modernlist-details expense-details">
                     <div className="modernlist-total">
                       ${expense.total.toFixed(2)}
                     </div>

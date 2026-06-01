@@ -3,6 +3,8 @@ package ksoft.kashflow.service;
 import ksoft.kashflow.entity.ExpenseCategory;
 import ksoft.kashflow.repository.ExpenseCategoryRepository;
 import lombok.RequiredArgsConstructor;
+
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -17,7 +19,7 @@ public class ExpenseCategoryService {
     private final ExpenseCategoryRepository repository;
 
     public List<ExpenseCategory> findAll() {
-        return repository.findAll();
+        return repository.findAll(Sort.by(Sort.Direction.ASC, "name"));
     }
 
     public Optional<ExpenseCategory> findById(Integer id) {

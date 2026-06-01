@@ -16,12 +16,14 @@ export const useExpenseCategories = (t: TFunction) => {
   const [formData, setFormData] = useState<ExpenseCategory>({ name: '' });
   const [status, setStatus] = useState<StatusMessage>(null);
 
-  const loadCategories = useCallback(async () => {
+  const loadCategories = useCallback(async (clearStatus = true) => {
     try {
       setLoading(true);
       const data = await expenseCategoryService.getAll();
       setCategories(data);
-      setStatus(null);
+      if (clearStatus) {
+        setStatus(null);
+      }
     } catch (err) {
       setStatus({
         type: 'error',
@@ -87,7 +89,7 @@ export const useExpenseCategories = (t: TFunction) => {
           });
         }
         handleCloseModal();
-        loadCategories();
+        await loadCategories(false);
       } catch (err) {
         setStatus({
           type: 'error',
@@ -113,7 +115,7 @@ export const useExpenseCategories = (t: TFunction) => {
           type: 'success',
           text: t('messages.successDelete'),
         });
-        loadCategories();
+        await loadCategories(false);
       } catch (err) {
         setStatus({
           type: 'error',

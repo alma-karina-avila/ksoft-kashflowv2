@@ -3,6 +3,7 @@ package ksoft.kashflow.dto;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
 /**
@@ -34,9 +35,9 @@ public class ExpenseDTO {
      */
     private String description;
     /**
-     * total FLOAT,
+    * total NUMERIC(10,2),
      */
-    private Float total;
+    private BigDecimal total;
     /**
      * msi INT,
      */

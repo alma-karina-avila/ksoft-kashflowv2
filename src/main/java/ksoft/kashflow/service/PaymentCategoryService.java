@@ -5,7 +5,7 @@ import ksoft.kashflow.repository.PaymentCategoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import org.springframework.data.domain.Sort;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,7 +17,7 @@ public class PaymentCategoryService {
     private final PaymentCategoryRepository repository;
 
     public List<PaymentCategory> findAll() {
-        return repository.findAll();
+        return repository.findAll(Sort.by(Sort.Direction.ASC, "name"));
     }
 
     public Optional<PaymentCategory> findById(Integer id) {

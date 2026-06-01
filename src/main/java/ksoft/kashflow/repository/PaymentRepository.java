@@ -40,7 +40,7 @@ public interface PaymentRepository extends JpaRepository<Payment, Integer> {
         WHERE p.paymentdate >= :startDate
           AND p.paymentdate < :endDate
         GROUP BY pc.name, p.paymentdate, p.paidup, p.id_payment
-        ORDER BY p.paymentdate DESC
+        ORDER BY p.paymentdate ASC
         """, nativeQuery = true)
     List<PaymentSummaryProjection> findPaymentSummaryByMonth(
             @Param("startDate") LocalDate startDate,

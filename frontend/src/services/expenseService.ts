@@ -34,8 +34,6 @@ export const expenseService = {
       msi: expense.msi || 1,
       paidUp: expense.paidUp || false
     };
-    console.log('DTO being sent to backend:', dto);
-    console.log('Original expense object:', expense);
     const response = await api.post('/expenses', dto);
     return response.data;
   },
