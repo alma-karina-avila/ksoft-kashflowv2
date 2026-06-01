@@ -311,38 +311,7 @@ const MonthlySummaryView = ({
           )}
         </div>
 
-        <div className="card summary-section">
-          <div className="summary-section-header">
-            <h2>{t('forms.payments')}</h2>
-            <span className="summary-total">{formatCurrency(paymentsTotal)}</span>
-          </div>
-          {payments.length === 0 ? (
-            <div className="empty-state">{t('messages.noData')}</div>
-          ) : (
-            <div className="activity-list">
-              {payments.map((payment, index) => {
-                const status = getPaymentStatus(payment.paymentPaidUp);
-                return (
-                  <div
-                    className="activity-card"
-                    key={`${payment.paymentDesc}-${payment.paymentDate}-${index}`}
-                  >
-                    <div className="activity-title">{payment.paymentDesc}</div>
-                    <div className="activity-meta">{formatDate(payment.paymentDate)}</div>
-                    <div className="activity-status">
-                      <span className={`status-pill ${status.className}`}>
-                        {status.label}
-                      </span>
-                    </div>
-                    <div className="activity-total">
-                      {formatCurrency(payment.paymentTotal)}
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          )}
-        </div>
+        
 
 
 

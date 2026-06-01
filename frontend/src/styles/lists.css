@@ -23,8 +23,9 @@
 /* ===== MODERNLIST LIST ===== */
 
 .modernlist-list {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-md);
 }
 
 /* ===== MODERNLIST ROW ===== */
@@ -232,6 +233,10 @@
 /* ===== RESPONSIVE ===== */
 
 @media (max-width: 768px) {
+  .modernlist-list {
+    grid-template-columns: 1fr;
+  }
+
   .modernlist-row {
     flex-direction: column;
     align-items: flex-start;

@@ -41,6 +41,14 @@ const IncomesView = ({
   onDelete,
   onCloseStatus,
 }: IncomesViewProps) => {
+    const parseLocalDate = (value: string) => {
+    const match = value.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (match) {
+      const [, year, monthValue, day] = match;
+      return new Date(Number(year), Number(monthValue) - 1, Number(day));
+    }
+    return new Date(value);
+  };
   const [filterMonth, setFilterMonth] = useState(
     new Date().toISOString().slice(0, 7)
   );
@@ -48,7 +56,7 @@ const IncomesView = ({
 
   const filteredIncomes = useMemo(() => {
     return incomes.filter((income) => {
-      const registryDate = new Date(income.registryDate);
+      const registryDate = parseLocalDate(income.registryDate);
       const monthKey = `${registryDate.getFullYear()}-${String(
         registryDate.getMonth() + 1
       ).padStart(2, '0')}`;
@@ -128,10 +136,10 @@ const IncomesView = ({
                 <div className="modernlist-row" key={income.idIncome}>
                   <div className="modernlist-date">
                     <span className="modernlist-day">
-                      {new Date(income.registryDate).getDate()}
+                      {parseLocalDate(income.registryDate).getDate()}
                     </span>
                     <span className="modernlist-month">
-                      {new Date(income.registryDate)
+                      {parseLocalDate(income.registryDate)
                         .toLocaleString('en', { month: 'short' })}
                     </span>
                   </div>
